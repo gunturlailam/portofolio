@@ -1,13 +1,15 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Home, FolderKanban, Terminal } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export default function NotFound() {
   const pathname = usePathname();
+  const t = useTranslations("notFound");
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -31,7 +33,7 @@ export default function NotFound() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-rose-500" />
             </span>
-            Error 404 — Not Found
+            {t("badge")}
           </motion.p>
 
           {/* 4 [0] 4 — angka 0 diganti ring putus-putus berputar */}
@@ -85,9 +87,9 @@ export default function NotFound() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-2xl font-extrabold tracking-tight md:text-3xl"
           >
-            Halaman ini{" "}
+            {t("titleStart")}{" "}
             <span className="italic text-gray-400 dark:text-gray-500">
-              nggak ketemu
+              {t("titleHighlight")}
             </span>
             .
           </motion.h1>
@@ -97,8 +99,7 @@ export default function NotFound() {
             transition={{ delay: 0.3 }}
             className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-500 dark:text-gray-400"
           >
-            Mungkin alamatnya salah ketik, atau halamannya udah dipindahkan.
-            Daripada bingung, balik ke beranda aja.
+            {t("description")}
           </motion.p>
 
           {/* terminal */}
@@ -124,9 +125,7 @@ export default function NotFound() {
               <p className="font-semibold text-rose-500">
                 HTTP/2 404 Not Found
               </p>
-              <p className="text-gray-400">
-                The requested resource was not found on this server.
-              </p>
+              <p className="text-gray-400">{t("terminalMsg")}</p>
               <p className="text-secondary">
                 ${" "}
                 <span className="inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-secondary/80" />
@@ -146,13 +145,13 @@ export default function NotFound() {
               className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-secondary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:shadow-xl"
             >
               <Home className="h-4 w-4" />
-              Kembali ke Beranda
+              {t("backHome")}
             </Link>
             <Link
               href="/projek"
               className="group inline-flex items-center gap-2 rounded-full border border-gray-300 px-7 py-3.5 text-sm font-semibold text-gray-700 transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary dark:border-white/20 dark:text-gray-200"
             >
-              Lihat Proyek
+              {t("viewProjects")}
               <FolderKanban className="h-4 w-4" />
             </Link>
           </motion.div>

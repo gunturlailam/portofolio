@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import {
   Award,
@@ -11,6 +11,7 @@ import {
   FileText,
 } from "lucide-react";
 import { supabase, envReady } from "@/lib/supabaseClient";
+import { useLocale, useTranslations } from "next-intl";
 
 interface Sertifikat {
   id: string;
@@ -55,11 +56,11 @@ const FALLBACK_SERTIFIKAT: Sertifikat[] = [
   },
 ];
 
-const fmtDateSafe = (d: string) => {
+const fmtDateSafe = (d: string, locale: string) => {
   if (!d) return "—";
   const parts = d.split("-");
   if (parts.length !== 3) return d;
-  const months = [
+  const monthsId = [
     "Januari",
     "Februari",
     "Maret",
@@ -73,7 +74,25 @@ const fmtDateSafe = (d: string) => {
     "November",
     "Desember",
   ];
-  return `${parseInt(parts[2])} ${months[parseInt(parts[1]) - 1]} ${parts[0]}`;
+  const monthsEn = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+  const months = locale === "id" ? monthsId : monthsEn;
+  const monthName = months[parseInt(parts[1], 10) - 1] ?? parts[1];
+  return locale === "id"
+    ? `${parseInt(parts[2], 10)} ${monthName} ${parts[0]}`
+    : `${monthName} ${parseInt(parts[2], 10)}, ${parts[0]}`;
 };
 
 interface Props {
@@ -87,10 +106,14 @@ interface Props {
 export default function CertificateGrid({
   limit = 4,
   showViewAll = true,
-  title = "Sertifikat & Kredensial",
-  subtitle = "Bukti belajar yang terverifikasi — diambil dari yang terbaru.",
+  title,
+  subtitle,
   cols = "sm:grid-cols-2",
 }: Props) {
+  const t = useTranslations("certificates");
+  const locale = useLocale();
+  const displayTitle = title ?? t("title");
+  const displaySubtitle = subtitle ?? t("subtitle");
   const [items, setItems] = useState<Sertifikat[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -148,17 +171,17 @@ export default function CertificateGrid({
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-gradient-to-r from-amber-400 to-primary" />
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-amber-500">
-                Penghargaan
+                {t("eyebrow")}
               </span>
             </div>
             <h2 className="text-4xl font-extrabold leading-[1.1] tracking-tight md:text-5xl">
-              {title.split(" ").slice(0, -1).join(" ")}{" "}
+              {displayTitle.split(" ").slice(0, -1).join(" ")}{" "}
               <span className="italic text-gray-400 dark:text-gray-500">
-                {title.split(" ").slice(-1)}
+                {displayTitle.split(" ").slice(-1)}
               </span>
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-gray-600 dark:text-gray-400">
-              {subtitle}
+              {displaySubtitle}
             </p>
           </motion.div>
 
@@ -173,7 +196,7 @@ export default function CertificateGrid({
                 href="/sertifikat"
                 className="group inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:text-amber-500 dark:border-white/20 dark:text-gray-200"
               >
-                Lihat Semua
+                {t("viewAll")}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
@@ -200,7 +223,7 @@ export default function CertificateGrid({
         {!loading && items.length === 0 && (
           <div className="flex flex-col items-center rounded-3xl border border-dashed border-gray-300 bg-white/50 py-20 text-center dark:border-white/10 dark:bg-white/[0.02]">
             <Inbox className="mb-4 h-8 w-8 text-gray-300" />
-            <p className="font-semibold">Belum ada sertifikat ditampilkan</p>
+            <p className="font-semibold">{t("empty")}</p>
           </div>
         )}
 
@@ -243,7 +266,7 @@ export default function CertificateGrid({
                         >
                           <FileText className="h-8 w-8" />
                           <span className="text-sm font-semibold">
-                            Lihat PDF
+                            {t("viewPdf")}
                           </span>
                         </a>
                       ) : (
@@ -286,7 +309,7 @@ export default function CertificateGrid({
                       </p>
                       <p className="flex items-center gap-2">
                         <CalendarDays className="h-3.5 w-3.5 text-secondary" />
-                        {fmtDateSafe(s.tanggal_terbit)}
+                        {fmtDateSafe(s.tanggal_terbit, locale)}
                       </p>
                     </div>
                   </div>

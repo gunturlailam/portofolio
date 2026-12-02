@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -13,9 +13,9 @@ import {
   Layers,
 } from "lucide-react";
 import { supabase, envReady } from "@/lib/supabaseClient";
-import { FALLBACK } from "@/components/ProjectGrid";
+import { getFallbackProjects } from "@/components/ProjectGrid";
 import { CAT_STYLE, type Projek } from "@/components/ProjectCard";
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations, useLocale } from "next-intl";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg
@@ -59,15 +59,16 @@ export default function ProjekDetailPage() {
 
   useEffect(() => {
     let alive = true;
+    const fallbackList = getFallbackProjects(locale);
     (async () => {
       setLoading(true);
       setNotFound(false);
 
       if (!envReady) {
-        const found = FALLBACK.find((p) => p.slug === slug) ?? null;
+        const found = fallbackList.find((p) => p.slug === slug) ?? null;
         if (alive) {
           setProjek(found);
-          setList(FALLBACK);
+          setList(fallbackList);
           setNotFound(!found);
           setLoading(false);
         }
@@ -86,9 +87,9 @@ export default function ProjekDetailPage() {
 
       if (detail.error || !detail.data) {
         // tabel belum ada → coba fallback; kalau tetap nggak ada → not found
-        const found = FALLBACK.find((p) => p.slug === slug) ?? null;
+        const found = fallbackList.find((p) => p.slug === slug) ?? null;
         setProjek(found);
-        setList(found ? FALLBACK : []);
+        setList(found ? fallbackList : []);
         setNotFound(!found);
       } else {
         setProjek(detail.data as Projek);
@@ -99,7 +100,7 @@ export default function ProjekDetailPage() {
     return () => {
       alive = false;
     };
-  }, [slug]);
+  }, [slug, locale]);
 
   const idx = list.findIndex((p) => p.slug === slug);
   const prev = idx > 0 ? list[idx - 1] : null;

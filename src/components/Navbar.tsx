@@ -1,30 +1,35 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
 import { Moon, Sun, Menu, X } from "lucide-react";
-import Link from "next/link";
-import { useTranslations } from 'next-intl';
-import LanguageSwitcher from './LanguageSwitcher';
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import LanguageSwitcher from "./LanguageSwitcher";
+
+const emptySubscribe = () => () => {};
 
 export default function Navbar() {
-  const t = useTranslations('nav');
+  const t = useTranslations("nav");
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menus = [
-    { label: t('about'), href: "#about" },
-    { label: t('education'), href: "#education" },
-    { label: t('experience'), href: "#experience" },
-    { label: t('projects'), href: "#work" },
-    { label: t('certificates'), href: "#certificates" },
-    { label: t('contact'), href: "#contact" },
+    { label: t("about"), href: "/#about" },
+    { label: t("education"), href: "/#education" },
+    { label: t("experience"), href: "/#experience" },
+    { label: t("projects"), href: "/#work" },
+    { label: t("certificates"), href: "/#certificates" },
+    { label: t("contact"), href: "/#contact" },
   ];
 
   useEffect(() => {
-    setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
@@ -53,13 +58,13 @@ export default function Navbar() {
         {/* Desktop menu */}
         <div className="hidden items-center gap-8 md:flex">
           {menus.map((m) => (
-            <a
-              key={m.label}
+            <Link
+              key={m.href}
               href={m.href}
               className="rounded-full px-3 py-1.5 text-sm font-medium text-gray-600 transition-all hover:bg-gray-900/5 hover:text-foreground dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white"
             >
               {m.label}
-            </a>
+            </Link>
           ))}
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -116,14 +121,14 @@ export default function Navbar() {
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {menus.map((m) => (
-                <a
-                  key={m.label}
+                <Link
+                  key={m.href}
                   href={m.href}
                   onClick={() => setMobileOpen(false)}
                   className="rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition-colors hover:bg-primary/10 hover:text-primary dark:text-gray-300"
                 >
                   {m.label}
-                </a>
+                </Link>
               ))}
             </div>
           </motion.div>

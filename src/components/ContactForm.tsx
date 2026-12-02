@@ -12,12 +12,13 @@ interface ToastState {
 }
 
 export default function ContactForm() {
-  const t = useTranslations('contact');
+  const t = useTranslations("contact");
+  const tToast = useTranslations("toast");
 
   const infoRows = [
     {
       icon: Mail,
-      label: t('email'),
+      label: t("email"),
       value: "gunturlailamyuro8@gmail.com",
       href: "mailto:gunturlailamyuro8@gmail.com",
     },
@@ -27,7 +28,7 @@ export default function ContactForm() {
       value: "+62 895-6025-7246-6",
       href: "https://wa.me/62895602572476",
     },
-    { icon: MapPin, label: t('location'), value: "Padang, Indonesia", href: null },
+    { icon: MapPin, label: t("location"), value: t("locationValue"), href: null },
   ];
 
   const [nama, setNama] = useState("");
@@ -62,18 +63,12 @@ export default function ContactForm() {
       const json = await res.json();
 
       if (res.ok && json.ok) {
-        showToast(
-          "success",
-          json.message ?? t('success'),
-        );
+        showToast("success", t("success"));
         setNama("");
         setEmail("");
         setPesan("");
       } else {
-        showToast(
-          "error",
-          json.message ?? t('error'),
-        );
+        showToast("error", t("error"));
       }
     } catch {
       showToast(
@@ -256,6 +251,12 @@ export default function ContactForm() {
               key={toast.id}
               type={toast.type}
               message={toast.message}
+              title={
+                toast.type === "success"
+                  ? tToast("successTitle")
+                  : tToast("errorTitle")
+              }
+              closeLabel={tToast("close")}
               onClose={() => setToast(null)}
             />
           )}

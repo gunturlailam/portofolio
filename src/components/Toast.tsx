@@ -9,6 +9,8 @@ interface Props {
   message: string;
   onClose: () => void;
   duration?: number;
+  title?: string;
+  closeLabel?: string;
 }
 
 export default function Toast({
@@ -16,8 +18,11 @@ export default function Toast({
   message,
   onClose,
   duration = 4500,
+  title,
+  closeLabel = "Close notification",
 }: Props) {
   const isSuccess = type === "success";
+  const displayTitle = title ?? (isSuccess ? "Berhasil!" : "Ups, gagal!");
 
   return (
     <motion.div
@@ -47,7 +52,7 @@ export default function Toast({
         </span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-bold text-foreground">
-            {isSuccess ? "Berhasil!" : "Ups, gagal!"}
+            {displayTitle}
           </p>
           <p className="mt-0.5 text-[13px] leading-relaxed text-gray-600 dark:text-gray-400">
             {message}
@@ -55,7 +60,7 @@ export default function Toast({
         </div>
         <button
           onClick={onClose}
-          aria-label="Tutup notifikasi"
+          aria-label={closeLabel}
           className="rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-foreground dark:hover:bg-white/10"
         >
           <X className="h-4 w-4" />

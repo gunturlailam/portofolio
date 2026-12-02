@@ -16,11 +16,55 @@
     "contact": "Hubungi Saya",
     "yearsLearning": "2+ Tahun Belajar",
     "projectsCompleted": "15+ Proyek Selesai",
-    "techMastered": "6 Teknologi Dikuasai"
+    "techMastered": "6 Teknologi Dikuasai",
+    "badgeDev": "Web Developer",
+    "badgeDesign": "UI/UX Design"
+  },
+  "about": {
+    "title": "Tentang Saya",
+    "subtitle": "Sedikit cerita tentang perjalanan saya di dunia teknologi.",
+    "heading": "Ngoding, ngopi,",
+    "headingItalic": "dan terus belajar.",
+    "intro": "Halo, saya Guntur Lailam Yuro — mahasiswa Sistem Informasi Universitas Jayanusa angkatan 2023, asli Padang. Mulai ngoding karena iseng, sekarang malah jadi hal yang paling saya suka.",
+    "focus": "Fokus saya di web development: PHP & MySQL untuk backend, Next.js dan Tailwind untuk frontend. Saya lebih suka kode yang sederhana dan gampang dibaca daripada yang kelihatan canggih.",
+    "outside": "Di luar ngoding, saya aktif di organisasi, dan selalu penasaran sama cara teknologi nyelesain masalah sehari-hari.",
+    "profile": "Profil Singkat",
+    "active": "Aktif",
+    "based": "Berbasis di",
+    "basedValue": "Padang, Indonesia",
+    "status": "Status",
+    "statusValue": "Mahasiswa · Jayanusa '23",
+    "major": "Jurusan",
+    "majorValue": "Sistem Informasi",
+    "interest": "Minat",
+    "interestValue": "Web Development",
+    "educationJourney": "Perjalanan Pendidikan",
+    "stages": "{count} tahap",
+    "noEducation": "Belum ada data pendidikan"
+  },
+  "skills": {
+    "title": "Keahlian Teknis",
+    "subtitle": "Teknologi yang saya gunakan sehari-hari untuk membangun solusi digital.",
+    "heading": "Tech stack yang saya",
+    "highlight": "andalkan",
+    "description": "Bukan sekadar daftar — tiap teknologi di bawah punya bobot kemahiran yang saya ukur jujur dari proyek nyata. Dari fondasi PHP & MySQL sampai lapisan modern Next.js.",
+    "learning": "Sedang dipelajari",
+    "techCount": "{total} teknologi · {categories} kategori",
+    "stackCount": "{count} stack",
+    "note": "Kemahiran diukur dari kontribusi proyek nyata, bukan klaim.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Alat & Desain"
+    }
   },
   "projects": {
+    "eyebrow": "Portofolio",
     "title": "Karya Pilihan",
     "subtitle": "Proyek yang saya bangun — dari fondasi backend sampai polesan antarmuka.",
+    "allTitle": "Semua Proyek",
+    "allSubtitle": "Kumpulan lengkap proyek yang pernah saya bangun dan kembangkan.",
+    "allFilter": "Semua",
     "viewAll": "Lihat Semua Projek",
     "loadMore": "Muat Lainnya",
     "loading": "memuat…",
@@ -45,35 +89,6 @@
       "viewSource": "Lihat Source Code"
     }
   },
-  "about": {
-    "title": "Tentang Saya",
-    "subtitle": "Sedikit cerita tentang perjalanan saya di dunia teknologi.",
-    "heading": "Ngoding, ngopi,",
-    "headingItalic": "dan terus belajar.",
-    "intro": "Halo, saya Guntur Lailam Yuro — mahasiswa Sistem Informasi Universitas Jayanusa angkatan 2023, asli Padang. Mulai ngoding karena iseng, sekarang malah jadi hal yang paling saya suka.",
-    "focus": "Fokus saya di web development: PHP & MySQL untuk backend, Next.js dan Tailwind untuk frontend. Saya lebih suka kode yang sederhana dan gampang dibaca daripada yang kelihatan canggih.",
-    "outside": "Di luar ngoding, saya aktif di organisasi, dan selalu penasaran sama cara teknologi nyelesain masalah sehari-hari.",
-    "profile": "Profil Singkat",
-    "active": "Aktif",
-    "based": "Berbasis di",
-    "status": "Status",
-    "major": "Jurusan",
-    "interest": "Minat",
-    "educationJourney": "Perjalanan Pendidikan",
-    "stages": "{count} tahap",
-    "noEducation": "Belum ada data pendidikan"
-  },
-  "skills": {
-    "title": "Keahlian Teknis",
-    "subtitle": "Teknologi yang saya gunakan sehari-hari untuk membangun solusi digital.",
-    "heading": "Tech stack yang saya",
-    "highlight": "andalkan",
-    "description": "Bukan sekadar daftar — tiap teknologi di bawah punya bobot kemahiran yang saya ukur jujur dari proyek nyata. Dari fondasi PHP & MySQL sampai lapisan modern Next.js.",
-    "learning": "Sedang dipelajari",
-    "techCount": "{total} teknologi · {categories} kategori",
-    "stackCount": "{count} stack",
-    "note": "Kemahiran diukur dari kontribusi proyek nyata, bukan klaim."
-  },
   "timeline": {
     "education": "Pendidikan",
     "experience": "Pengalaman",
@@ -81,7 +96,21 @@
     "heading": "Pengalaman &",
     "headingEnd": "Organisasi",
     "noExperience": "Belum ada pengalaman — tambahkan lewat Dashboard Admin.",
-    "now": "Sekarang"
+    "now": "Sekarang",
+    "types": {
+      "work": "Pekerjaan",
+      "organization": "Organisasi"
+    }
+  },
+  "certificates": {
+    "eyebrow": "Penghargaan",
+    "title": "Sertifikat & Kredensial",
+    "subtitle": "Bukti belajar yang terverifikasi — diambil dari yang terbaru.",
+    "allTitle": "Semua Sertifikat",
+    "allSubtitle": "Arsip lengkap kredensial — dari bootcamp sampai sertifikasi profesional.",
+    "viewAll": "Lihat Semua",
+    "empty": "Belum ada sertifikat ditampilkan",
+    "viewPdf": "Lihat PDF"
   },
   "contact": {
     "title": "Hubungi Saya",
@@ -102,7 +131,8 @@
     "validationError": "Nama dan pesan wajib diisi dulu ya.",
     "emailError": "Format email belum benar. Cek lagi penulisanmu.",
     "networkError": "Jaringan bermasalah. Pastikan server berjalan & coba lagi.",
-    "location": "Lokasi"
+    "location": "Lokasi",
+    "locationValue": "Padang, Indonesia"
   },
   "footer": {
     "madeWith": "Dibuat dengan",
@@ -111,7 +141,52 @@
     "navigation": "Navigasi",
     "connected": "Terhubung",
     "backToTop": "Kembali ke atas",
-    "rights": "© {year} Guntur Lailam Yuro. All rights reserved.",
-    "builtWith": "Built with"
+    "rights": "© {year} Guntur Lailam Yuro. Hak cipta dilindungi.",
+    "builtWith": "Dibuat dengan"
+  },
+  "toast": {
+    "successTitle": "Berhasil!",
+    "errorTitle": "Ups, gagal!",
+    "close": "Tutup notifikasi"
+  },
+  "notFound": {
+    "badge": "Error 404 — Halaman Tidak Ditemukan",
+    "titleStart": "Halaman ini",
+    "titleHighlight": "nggak ketemu",
+    "description": "Mungkin alamatnya salah ketik, atau halamannya udah dipindahkan. Daripada bingung, balik ke beranda aja.",
+    "terminalMsg": "Resource yang diminta tidak ditemukan di server ini.",
+    "backHome": "Kembali ke Beranda",
+    "viewProjects": "Lihat Proyek"
+  },
+  "cv": {
+    "backToPortfolio": "Kembali ke Portofolio",
+    "modernMode": "Tampilan Modern",
+    "atsMode": "Standar ATS",
+    "share": "Bagikan",
+    "copied": "Tersalin!",
+    "copyTooltip": "Salin tautan CV",
+    "printPdf": "Cetak / Simpan PDF",
+    "present": "Sekarang",
+    "availableTooltip": "Tersedia untuk proyek",
+    "sections": {
+      "technicalSkills": "Keahlian Teknis",
+      "education": "Pendidikan",
+      "certifications": "Sertifikasi",
+      "certificationsAts": "Sertifikasi Profesional",
+      "languages": "Bahasa",
+      "summary": "Ringkasan Profesional",
+      "experience": "Pengalaman Kerja & Organisasi",
+      "featuredProjects": "Proyek Unggulan",
+      "selectedProjects": "Proyek Pilihan"
+    },
+    "languagesList": {
+      "indonesianLabel": "Indonesia:",
+      "indonesianLevel": "Penutur Asli (Native)",
+      "englishLabel": "Inggris:",
+      "englishLevel": "Kemampuan Kerja Profesional & Dokumentasi Teknis"
+    },
+    "techLabel": "Teknologi:",
+    "repoLabel": "Repositori:",
+    "liveDemo": "Live Demo"
   }
 }

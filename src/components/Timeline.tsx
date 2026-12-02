@@ -14,26 +14,48 @@ interface Pengalaman {
   tanggal_selesai: string | null;
 }
 
-const FALLBACK_PENGALAMAN: Pengalaman[] = [
-  {
-    id: "f1",
-    judul: "Frontend Developer",
-    deskripsi:
-      "Mengembangkan antarmuka pengguna dengan React.js & Next.js, berkolaborasi erat dengan tim UI/UX untuk menghasilkan produk yang cepat dan rapi.",
-    tipe: "Pekerjaan",
-    tanggal_mulai: "2023-06-01",
-    tanggal_selesai: null,
-  },
-  {
-    id: "f2",
-    judul: "Ketua Himpunan Mahasiswa Informatika",
-    deskripsi:
-      "Memimpin organisasi 100+ anggota, merencanakan dan mengeksekusi 5 event teknologi tingkat nasional dari nol hingga selesai.",
-    tipe: "Organisasi",
-    tanggal_mulai: "2022-09-01",
-    tanggal_selesai: "2023-09-01",
-  },
-];
+const FALLBACK_PENGALAMAN: Record<string, Pengalaman[]> = {
+  id: [
+    {
+      id: "f1",
+      judul: "Frontend Developer",
+      deskripsi:
+        "Mengembangkan antarmuka pengguna dengan React.js & Next.js, berkolaborasi erat dengan tim UI/UX untuk menghasilkan produk yang cepat dan rapi.",
+      tipe: "Pekerjaan",
+      tanggal_mulai: "2023-06-01",
+      tanggal_selesai: null,
+    },
+    {
+      id: "f2",
+      judul: "Ketua Himpunan Mahasiswa Informatika",
+      deskripsi:
+        "Memimpin organisasi 100+ anggota, merencanakan dan mengeksekusi 5 event teknologi tingkat nasional dari nol hingga selesai.",
+      tipe: "Organisasi",
+      tanggal_mulai: "2022-09-01",
+      tanggal_selesai: "2023-09-01",
+    },
+  ],
+  en: [
+    {
+      id: "f1",
+      judul: "Frontend Developer",
+      deskripsi:
+        "Building responsive user interfaces with React.js & Next.js, collaborating closely with UI/UX teams to deliver fast and clean web products.",
+      tipe: "Work",
+      tanggal_mulai: "2023-06-01",
+      tanggal_selesai: null,
+    },
+    {
+      id: "f2",
+      judul: "President of Informatics Student Association",
+      deskripsi:
+        "Led a 100+ member student organization, planning and executing 5 national-level technology events from concept to completion.",
+      tipe: "Organization",
+      tanggal_mulai: "2022-09-01",
+      tanggal_selesai: "2023-09-01",
+    },
+  ],
+};
 
 const fmtDateSafe = (d: string | null, locale: string) => {
   if (!d) return locale === 'id' ? "Sekarang" : "Now";
@@ -74,6 +96,7 @@ const fmtDateSafe = (d: string | null, locale: string) => {
 export default function Timeline() {
   const t = useTranslations('timeline');
   const locale = useLocale();
+  const fallbackList = FALLBACK_PENGALAMAN[locale] ?? FALLBACK_PENGALAMAN.id;
   const [data, setData] = useState<Pengalaman[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -83,7 +106,7 @@ export default function Timeline() {
       // Dev lokal tanpa env → pakai contoh biar kelihatan hidup.
       if (!envReady) {
         if (alive) {
-          setData(FALLBACK_PENGALAMAN);
+          setData(fallbackList);
           setLoading(false);
         }
         return;
@@ -105,7 +128,7 @@ export default function Timeline() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [fallbackList]);
 
   return (
     <section
@@ -161,7 +184,15 @@ export default function Timeline() {
                 ))
               : data.map((item, i) => {
                   const isLeft = i % 2 === 0;
-                  const isOrg = item.tipe.toLowerCase().includes("organisasi");
+                  const lowerType = item.tipe.toLowerCase();
+                  const isOrg =
+                    lowerType.includes("organisasi") ||
+                    lowerType.includes("organization");
+                  const displayType = isOrg
+                    ? t("types.organization")
+                    : lowerType.includes("pekerjaan") || lowerType.includes("work")
+                      ? t("types.work")
+                      : item.tipe;
                   const Icon = isOrg ? Users : Briefcase;
 
                   const card = (
@@ -190,7 +221,7 @@ export default function Timeline() {
                           }`}
                         >
                           <Icon className="h-3 w-3" />
-                          {item.tipe}
+                          {displayType}
                         </span>
                         <span className="font-mono text-xs text-gray-400">
                           {fmtDateSafe(item.tanggal_mulai, locale)} —{" "}

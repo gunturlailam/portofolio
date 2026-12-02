@@ -16,14 +16,14 @@ interface Skill {
   mono?: string; // monogram kalau logo aslinya berbasis teks
 }
 interface Group {
-  title: string;
+  key: "frontend" | "backend" | "tools";
   icon: LucideIcon;
   items: Skill[];
 }
 
 const GROUPS: Group[] = [
   {
-    title: "Frontend",
+    key: "frontend",
     icon: Code2,
     items: [
       { name: "Next.js", level: 78, brand: "#000000", glyph: "next" },
@@ -36,7 +36,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    title: "Backend",
+    key: "backend",
     icon: Server,
     items: [
       { name: "PHP", level: 86, brand: "#777BB4", mono: "PHP" },
@@ -45,7 +45,7 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    title: "Tools & Design",
+    key: "tools",
     icon: Wrench,
     items: [
       { name: "Git", level: 76, brand: "#F05032", glyph: "git" },
@@ -256,7 +256,7 @@ export default function Skills() {
         <div className="space-y-14">
           {GROUPS.map((group, gi) => (
             <motion.div
-              key={group.title}
+              key={group.key}
               className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -271,7 +271,7 @@ export default function Skills() {
                   </span>
                   <div>
                     <h3 className="text-lg font-bold tracking-tight">
-                      {group.title}
+                      {t(`categories.${group.key}`)}
                     </h3>
                     <p className="font-mono text-xs text-gray-400">
                       {t('stackCount', { count: group.items.length })}

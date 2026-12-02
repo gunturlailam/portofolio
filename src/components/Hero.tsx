@@ -2,8 +2,8 @@
 import { motion } from "framer-motion";
 import { Download, ArrowRight, Code2, Palette } from "lucide-react";
 import SocialIcons from "./SocialIcons";
-import Link from "next/link";
-import { useTranslations } from 'next-intl';
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 export default function Hero() {
   const t = useTranslations('hero');
@@ -160,7 +160,7 @@ export default function Hero() {
             className="absolute -left-2 top-6 flex items-center gap-2 rounded-2xl border border-gray-200/60 bg-white/80 px-3.5 py-2 shadow-lg backdrop-blur dark:border-white/10 dark:bg-white/10 md:-left-6"
           >
             <Code2 className="h-4 w-4 text-primary" />
-            <span className="text-xs font-semibold">Web Developer</span>
+            <span className="text-xs font-semibold">{t("badgeDev")}</span>
           </motion.div>
           <motion.div
             animate={{ y: [0, 12, 0] }}
@@ -173,7 +173,7 @@ export default function Hero() {
             className="absolute -right-2 bottom-8 flex items-center gap-2 rounded-2xl border border-gray-200/60 bg-white/80 px-3.5 py-2 shadow-lg backdrop-blur dark:border-white/10 dark:bg-white/10 md:-right-4"
           >
             <Palette className="h-4 w-4 text-secondary" />
-            <span className="text-xs font-semibold">UI/UX Design</span>
+            <span className="text-xs font-semibold">{t("badgeDesign")}</span>
           </motion.div>
         </motion.div>
       </div>

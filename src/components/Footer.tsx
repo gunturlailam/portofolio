@@ -1,18 +1,19 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUp } from "lucide-react";
 import SocialIcons from "./SocialIcons";
-import { useTranslations } from 'next-intl';
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
-  const t = useTranslations('footer');
-  const tNav = useTranslations('nav');
+  const t = useTranslations("footer");
+  const tNav = useTranslations("nav");
 
   const navLinks = [
-    { label: tNav('about'), href: "/#about" },
-    { label: tNav('projects'), href: "/#work" },
-    { label: tNav('certificates'), href: "/sertifikat" },
-    { label: tNav('contact'), href: "/#contact" },
+    { label: tNav("about"), href: "/#about" },
+    { label: tNav("projects"), href: "/#work" },
+    { label: tNav("certificates"), href: "/sertifikat" },
+    { label: "CV", href: "/cv" },
+    { label: tNav("contact"), href: "/#contact" },
   ];
 
   return (

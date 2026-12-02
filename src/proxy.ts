@@ -1,26 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import createMiddleware from 'next-intl/middleware';
-import { locales } from './i18n';
+import createMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
 
-const intlMiddleware = createMiddleware({
-  locales,
-  defaultLocale: 'id',
-  localePrefix: 'as-needed'
-});
+const intlMiddleware = createMiddleware(routing);
 
 const ADMIN_EMAILS = (process.env.NEXT_PUBLIC_ADMIN_EMAILS ?? "")
   .split(",")
   .map((e) => e.trim().toLowerCase())
   .filter(Boolean);
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const loginPath = "/admin/login";
   const dashboardPath = "/admin/dashboard";
 
   // Skip i18n for admin and api routes
-  if (pathname.startsWith('/admin') || pathname.startsWith('/api')) {
+  if (pathname.startsWith("/admin") || pathname.startsWith("/api")) {
+    if (pathname.startsWith("/api")) {
+      return NextResponse.next({ request });
+    }
+
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key =
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
@@ -77,5 +77,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)']
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
 };

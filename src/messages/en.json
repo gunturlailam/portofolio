@@ -11,16 +11,60 @@
     "available": "Available for freelance projects",
     "greeting": "Hi, I'm",
     "role": "Web Developer",
-    "description": "Information Systems student at Jayanusa University who loves turning ideas into user-friendly websites. Daily work involves PHP, MySQL, and modern JavaScript ecosystem.",
-    "cv": "Download CV",
+    "description": "Information Systems student at Jayanusa University who loves turning ideas into user-friendly websites. Working daily with PHP, MySQL, and the modern JavaScript ecosystem.",
+    "cv": "View / Download CV",
     "contact": "Contact Me",
     "yearsLearning": "2+ Years Learning",
     "projectsCompleted": "15+ Projects Completed",
-    "techMastered": "6 Technologies Mastered"
+    "techMastered": "6 Technologies Mastered",
+    "badgeDev": "Web Developer",
+    "badgeDesign": "UI/UX Design"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "A brief story about my journey in technology.",
+    "heading": "Coding, coffee,",
+    "headingItalic": "and keep learning.",
+    "intro": "Hi, I'm Guntur Lailam Yuro — a 2023 Information Systems undergraduate at Jayanusa University, originally from Padang. I started coding out of curiosity, and now it has become what I love most.",
+    "focus": "My focus is web development: PHP & MySQL for the backend, and Next.js with Tailwind CSS for the frontend. I value clean, readable code over unnecessary complexity.",
+    "outside": "Outside of coding, I'm actively involved in student organizations and constantly exploring how technology solves real-world problems.",
+    "profile": "Quick Profile",
+    "active": "Active",
+    "based": "Based in",
+    "basedValue": "Padang, Indonesia",
+    "status": "Status",
+    "statusValue": "Undergraduate · Jayanusa '23",
+    "major": "Major",
+    "majorValue": "Information Systems",
+    "interest": "Interest",
+    "interestValue": "Web Development",
+    "educationJourney": "Education Journey",
+    "stages": "{count} stages",
+    "noEducation": "No education data yet"
+  },
+  "skills": {
+    "title": "Technical Skills",
+    "subtitle": "Technologies I use daily to build digital solutions.",
+    "heading": "Tech stack I",
+    "highlight": "rely on",
+    "description": "More than just a list — every technology below reflects hands-on experience from real projects, from PHP & MySQL foundations to modern Next.js interfaces.",
+    "learning": "Currently learning",
+    "techCount": "{total} technologies · {categories} categories",
+    "stackCount": "{count} stack",
+    "note": "Proficiency measured from real project contributions, not claims.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Tools & Design"
+    }
   },
   "projects": {
+    "eyebrow": "Portfolio",
     "title": "Featured Work",
     "subtitle": "Projects I've built — from backend foundations to interface polish.",
+    "allTitle": "All Projects",
+    "allSubtitle": "A complete collection of projects I have designed and developed.",
+    "allFilter": "All",
     "viewAll": "View All Projects",
     "loadMore": "Load More",
     "loading": "loading…",
@@ -45,35 +89,6 @@
       "viewSource": "View Source Code"
     }
   },
-  "about": {
-    "title": "About Me",
-    "subtitle": "A little story about my journey in the tech world.",
-    "heading": "Coding, coffee,",
-    "headingItalic": "and keep learning.",
-    "intro": "Hi, I'm Guntur Lailam Yuro — Information Systems student at Jayanusa University class of 2023, originally from Padang. Started coding out of curiosity, now it's become my favorite thing.",
-    "focus": "My focus is web development: PHP & MySQL for backend, Next.js and Tailwind for frontend. I prefer simple and readable code over complex-looking ones.",
-    "outside": "Outside coding, I'm active in organizations, and always curious about how technology solves everyday problems.",
-    "profile": "Quick Profile",
-    "active": "Active",
-    "based": "Based in",
-    "status": "Status",
-    "major": "Major",
-    "interest": "Interest",
-    "educationJourney": "Education Journey",
-    "stages": "{count} stages",
-    "noEducation": "No education data yet"
-  },
-  "skills": {
-    "title": "Technical Skills",
-    "subtitle": "Technologies I use daily to build digital solutions.",
-    "heading": "Tech stack I",
-    "highlight": "rely on",
-    "description": "Not just a list — each technology below has a proficiency level honestly measured from real projects. From PHP & MySQL foundations to modern Next.js layers.",
-    "learning": "Currently learning",
-    "techCount": "{total} technologies · {categories} categories",
-    "stackCount": "{count} stack",
-    "note": "Proficiency measured from real project contributions, not claims."
-  },
   "timeline": {
     "education": "Education",
     "experience": "Experience",
@@ -81,14 +96,28 @@
     "heading": "Experience &",
     "headingEnd": "Organizations",
     "noExperience": "No experience yet — add via Admin Dashboard.",
-    "now": "Now"
+    "now": "Present",
+    "types": {
+      "work": "Work",
+      "organization": "Organization"
+    }
+  },
+  "certificates": {
+    "eyebrow": "Credentials",
+    "title": "Certificates & Awards",
+    "subtitle": "Verified learning milestones — ordered from the most recent.",
+    "allTitle": "All Certificates",
+    "allSubtitle": "Complete archive of credentials — from bootcamps to professional certifications.",
+    "viewAll": "View All",
+    "empty": "No certificates to display yet",
+    "viewPdf": "View PDF"
   },
   "contact": {
     "title": "Contact Me",
     "heading": "Have an idea?",
     "headingItalic": "Let's make it",
     "headingEnd": "happen together.",
-    "subtitle": "Open to freelance projects, collaborations, internships, or just chatting about tech. Your message goes directly to my database.",
+    "subtitle": "Open to freelance projects, collaborations, internships, or just chatting about tech. Your message goes straight to my database.",
     "name": "Name",
     "namePlaceholder": "Your name",
     "email": "Email",
@@ -102,7 +131,8 @@
     "validationError": "Name and message are required.",
     "emailError": "Email format is incorrect. Please check your input.",
     "networkError": "Network issue. Make sure the server is running and try again.",
-    "location": "Location"
+    "location": "Location",
+    "locationValue": "Padang, Indonesia"
   },
   "footer": {
     "madeWith": "Made with",
@@ -113,5 +143,50 @@
     "backToTop": "Back to top",
     "rights": "© {year} Guntur Lailam Yuro. All rights reserved.",
     "builtWith": "Built with"
+  },
+  "toast": {
+    "successTitle": "Success!",
+    "errorTitle": "Oops, failed!",
+    "close": "Close notification"
+  },
+  "notFound": {
+    "badge": "Error 404 — Not Found",
+    "titleStart": "This page was",
+    "titleHighlight": "not found",
+    "description": "The URL may be mistyped, or the page has been moved. Let's head back to the home page.",
+    "terminalMsg": "The requested resource was not found on this server.",
+    "backHome": "Back to Home",
+    "viewProjects": "View Projects"
+  },
+  "cv": {
+    "backToPortfolio": "Back to Portfolio",
+    "modernMode": "Modern View",
+    "atsMode": "ATS Standard",
+    "share": "Share",
+    "copied": "Copied!",
+    "copyTooltip": "Copy CV link",
+    "printPdf": "Print / Save PDF",
+    "present": "Present",
+    "availableTooltip": "Available for projects",
+    "sections": {
+      "technicalSkills": "Technical Skills",
+      "education": "Education",
+      "certifications": "Certifications",
+      "certificationsAts": "Professional Certifications",
+      "languages": "Languages",
+      "summary": "Professional Summary",
+      "experience": "Work & Organizational Experience",
+      "featuredProjects": "Featured Projects",
+      "selectedProjects": "Selected Projects"
+    },
+    "languagesList": {
+      "indonesianLabel": "Indonesian:",
+      "indonesianLevel": "Native Speaker",
+      "englishLabel": "English:",
+      "englishLevel": "Professional Working Proficiency & Technical Documentation"
+    },
+    "techLabel": "Technologies:",
+    "repoLabel": "Repository:",
+    "liveDemo": "Live Demo"
   }
 }

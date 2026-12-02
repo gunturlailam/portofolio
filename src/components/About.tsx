@@ -10,7 +10,7 @@ import {
   Target,
 } from "lucide-react";
 import { supabase, envReady } from "@/lib/supabaseClient";
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from "next-intl";
 
 interface Pendidikan {
   id: string;
@@ -21,36 +21,68 @@ interface Pendidikan {
 }
 
 // Fallback = data pribadi Guntur. Dipakai kalau env kosong / fetch gagal / DB kosong.
-const FALLBACK_PENDIDIKAN: Pendidikan[] = [
-  {
-    id: "f1",
-    universitas: "Universitas Jayanusa",
-    jurusan: "Teknik Informatika",
-    tahun_mulai: 2023,
-    tahun_selesai: 2027,
-  },
-  {
-    id: "f2",
-    universitas: "SMA Negeri 6 Padang",
-    jurusan: "IPA",
-    tahun_mulai: 2017,
-    tahun_selesai: 2020,
-  },
-  {
-    id: "f3",
-    universitas: "SMP Negeri 33 Padang",
-    jurusan: "Umum",
-    tahun_mulai: 2014,
-    tahun_selesai: 2017,
-  },
-  {
-    id: "f4",
-    universitas: "SD Negeri 02 Padang",
-    jurusan: "Umum",
-    tahun_mulai: 2008,
-    tahun_selesai: 2014,
-  },
-];
+const FALLBACK_PENDIDIKAN: Record<string, Pendidikan[]> = {
+  id: [
+    {
+      id: "f1",
+      universitas: "Universitas Jayanusa",
+      jurusan: "Teknik Informatika",
+      tahun_mulai: 2023,
+      tahun_selesai: 2027,
+    },
+    {
+      id: "f2",
+      universitas: "SMA Negeri 6 Padang",
+      jurusan: "IPA",
+      tahun_mulai: 2017,
+      tahun_selesai: 2020,
+    },
+    {
+      id: "f3",
+      universitas: "SMP Negeri 33 Padang",
+      jurusan: "Umum",
+      tahun_mulai: 2014,
+      tahun_selesai: 2017,
+    },
+    {
+      id: "f4",
+      universitas: "SD Negeri 02 Padang",
+      jurusan: "Umum",
+      tahun_mulai: 2008,
+      tahun_selesai: 2014,
+    },
+  ],
+  en: [
+    {
+      id: "f1",
+      universitas: "Universitas Jayanusa",
+      jurusan: "Informatics / Information Systems",
+      tahun_mulai: 2023,
+      tahun_selesai: 2027,
+    },
+    {
+      id: "f2",
+      universitas: "SMA Negeri 6 Padang",
+      jurusan: "Natural Sciences (IPA)",
+      tahun_mulai: 2017,
+      tahun_selesai: 2020,
+    },
+    {
+      id: "f3",
+      universitas: "SMP Negeri 33 Padang",
+      jurusan: "Junior High School",
+      tahun_mulai: 2014,
+      tahun_selesai: 2017,
+    },
+    {
+      id: "f4",
+      universitas: "SD Negeri 02 Padang",
+      jurusan: "Elementary School",
+      tahun_mulai: 2008,
+      tahun_selesai: 2014,
+    },
+  ],
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -71,13 +103,15 @@ const fadeUp = {
 };
 
 export default function About() {
-  const t = useTranslations('about');
+  const t = useTranslations("about");
+  const locale = useLocale();
+  const fallbackList = FALLBACK_PENDIDIKAN[locale] ?? FALLBACK_PENDIDIKAN.id;
 
   const quickFacts = [
-    { icon: MapPin, label: t('based'), value: "Padang, Indonesia" },
-    { icon: GraduationCap, label: t('status'), value: "Mahasiswa · Jayanusa '23" },
-    { icon: BookOpen, label: t('major'), value: "Sistem Informasi" },
-    { icon: Target, label: t('interest'), value: "Web Development" },
+    { icon: MapPin, label: t("based"), value: t("basedValue") },
+    { icon: GraduationCap, label: t("status"), value: t("statusValue") },
+    { icon: BookOpen, label: t("major"), value: t("majorValue") },
+    { icon: Target, label: t("interest"), value: t("interestValue") },
   ];
 
   const [data, setData] = useState<Pendidikan[]>([]);
@@ -86,6 +120,13 @@ export default function About() {
   useEffect(() => {
     let alive = true;
     (async () => {
+      if (!envReady) {
+        if (alive) {
+          setData(fallbackList);
+          setLoading(false);
+        }
+        return;
+      }
       try {
         const { data: rows, error } = await supabase
           .from("pendidikan")
@@ -93,9 +134,9 @@ export default function About() {
           .order("tahun_mulai", { ascending: false });
         if (!alive) return;
         if (error) throw error;
-        setData(rows ?? []);
+        setData(rows && rows.length > 0 ? rows : fallbackList);
       } catch {
-        if (alive) setData([]);
+        if (alive) setData(fallbackList);
       } finally {
         if (alive) setLoading(false);
       }
@@ -103,7 +144,7 @@ export default function About() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [fallbackList]);
 
   return (
     <section
@@ -243,20 +284,25 @@ export default function About() {
           </motion.div>
 
           <div className="relative space-y-3">
-            {loading
-              ? Array.from({ length: 4 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-5 rounded-2xl border border-gray-100 p-5 dark:border-white/5"
-                  >
-                    <div className="h-10 w-16 animate-pulse rounded-lg bg-gray-200 dark:bg-white/10" />
-                    <div className="flex-1 space-y-2">
-                      <div className="h-4 w-2/3 animate-pulse rounded bg-gray-200 dark:bg-white/10" />
-                      <div className="h-3 w-1/3 animate-pulse rounded bg-gray-200 dark:bg-white/10" />
-                    </div>
+            {loading ? (
+              Array.from({ length: 4 }).map((_, i) => (
+                <div
+                  key={i}
+                  className="flex items-center gap-5 rounded-2xl border border-gray-100 p-5 dark:border-white/5"
+                >
+                  <div className="h-10 w-16 animate-pulse rounded-lg bg-gray-200 dark:bg-white/10" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-4 w-2/3 animate-pulse rounded bg-gray-200 dark:bg-white/10" />
+                    <div className="h-3 w-1/3 animate-pulse rounded bg-gray-200 dark:bg-white/10" />
                   </div>
-                ))
-              : data.map((p, i) => (
+                </div>
+              ))
+            ) : data.length === 0 ? (
+              <p className="rounded-2xl border border-dashed border-gray-300 py-10 text-center text-sm text-gray-400 dark:border-white/10">
+                {t("noEducation")}
+              </p>
+            ) : (
+              data.map((p, i) => (
                   <motion.div
                     key={p.id}
                     custom={i}
@@ -281,7 +327,8 @@ export default function About() {
                     </div>
                     <CalendarDays className="hidden h-5 w-5 shrink-0 text-gray-300 transition-colors group-hover:text-primary dark:text-gray-600 sm:block" />
                   </motion.div>
-                ))}
+                ))
+            )}
           </div>
         </motion.div>
       </div>

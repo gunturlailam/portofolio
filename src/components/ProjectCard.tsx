@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 export interface Projek {
   id: string;
@@ -62,9 +63,9 @@ const catOf = (k: string) =>
     glow: "group-hover:shadow-gray-500/20",
   };
 
-const fmtDate = (d: string | null) =>
+const fmtDate = (d: string | null, locale: string) =>
   d
-    ? new Date(d).toLocaleDateString("id-ID", {
+    ? new Date(d).toLocaleDateString(locale === "id" ? "id-ID" : "en-US", {
         month: "short",
         year: "numeric",
       })
@@ -78,6 +79,8 @@ export default function ProjectCard({
   index: number;
 }) {
   const c = catOf(projek.kategori);
+  const t = useTranslations("projects");
+  const locale = useLocale();
 
   return (
     <motion.div
@@ -100,7 +103,7 @@ export default function ProjectCard({
       {/* stretched link: seluruh kartu bisa diklik ke detail (kecuali tombol github) */}
       <Link
         href={`/projek/${projek.slug}`}
-        aria-label={`Lihat proyek ${projek.judul}`}
+        aria-label={`${t("viewProject")} ${projek.judul}`}
         className="after:absolute after:inset-0 after:z-10 after:rounded-3xl after:content-['']"
       />
 
@@ -125,7 +128,7 @@ export default function ProjectCard({
 
         {/* reveal saat hover */}
         <div className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="text-sm font-semibold text-white">Lihat proyek</span>
+          <span className="text-sm font-semibold text-white">{t("viewProject")}</span>
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-gray-900">
             <ArrowUpRight className="h-4 w-4" />
           </span>
@@ -151,7 +154,7 @@ export default function ProjectCard({
         <div className="relative mt-auto flex items-center justify-between border-t border-gray-100 pt-3.5 dark:border-white/5">
           <span className="inline-flex items-center gap-1.5 font-mono text-xs text-gray-400">
             <CalendarDays className="h-3.5 w-3.5" />
-            {fmtDate(projek.tanggal_selesai)}
+            {fmtDate(projek.tanggal_selesai, locale)}
           </span>
           {projek.link_github && (
             <a
